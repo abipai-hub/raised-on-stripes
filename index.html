@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raised on Stripes: grow a patch of brain and see what it can’t see</title>
+<meta name="description" content="A small model of visual cortex learns to see in your browser. Choose the world it grows up in, then look through its eyes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath d='M3 0h5v32H3zM11 0h3v32h-3zM17 0h7v32h-7zM27 0h3v32h-3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Monoton&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="lab">
+  <div id="world"><canvas id="view" role="img" aria-label="The world this brain is looking at"></canvas><video id="cam" muted playsinline hidden></video></div>
+  <div class="side">
+    <h1>Raised on Stripes</h1>
+    <p class="lead">Here is a newborn patch of visual brain: <span id="count">676</span> model neurons, wired at random. Choose the world it grows up in, watch it learn to see, then find out what it can’t see.</p>
+    <fieldset id="worlds"><legend>Raise it in</legend></fieldset>
+    <div class="grow">
+      <canvas id="map" role="img" aria-label="Map of the neurons"></canvas>
+      <div class="key">
+        <p><b id="state">Growing up</b><span id="found"></span></p>
+        <canvas id="wheel" role="img" aria-label="Colour key: each colour stands for one angle of line"></canvas>
+        <p class="small">Each square is a neuron. Its colour and its tick show the angle of line it answers to. Pale squares haven’t learned one.</p>
+        <div class="cell"><canvas id="cell" role="img" aria-label="The pattern one neuron has learned"></canvas><span id="celltext">Point at a grown neuron to see the pattern it learned.</span></div>
+      </div>
+      <div class="age"><div id="open"></div><i id="now"></i><span>Birth</span><span id="shut">Learning window closes</span><span>Grown</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stick">
+  <div class="wrap">
+    <div class="words">
+      <h2>Wave a stick at it</h2>
+      <p>In the late 1950s David Hubel and Torsten Wiesel listened to single brain cells of a cat through a loudspeaker while they moved lines in front of its eyes. Each cell crackled for one angle and ignored the rest. Turn the stick and try it here.</p>
+      <p id="heard" aria-live="polite"></p>
+      <button id="sound" aria-pressed="false">Turn the loudspeaker on</button>
+    </div>
+    <div class="stage"><canvas id="dial"></canvas><label for="angle">Angle of the stick</label><input id="angle" type="range" min="0" max="179" value="0"></div>
+    <canvas id="fire" role="img" aria-label="Neurons that answer to the stick"></canvas>
+  </div>
+</section>
+
+<section id="eyes" class="wrap">
+  <h2>Look through its eyes</h2>
+  <p>Each spot of the picture is rebuilt from the neurons that answer to it. Where none answer, only a blur is left.</p>
+  <div class="three">
+    <figure><canvas data-s="scene"></canvas><figcaption>What is there</figcaption></figure>
+    <figure><canvas data-s="forest"></canvas><figcaption>Raised in a forest</figcaption></figure>
+    <figure><canvas data-s="this"></canvas><figcaption id="lost"></figcaption></figure>
+  </div>
+</section>
+
+<section id="late" class="wrap">
+  <h2>What if the stripes come down?</h2>
+  <p>Nine more brains start life in upright stripes. Each one is moved to the forest at a different age, and then grows up normally. The number is how well it can see a level line in the end.</p>
+  <div id="nine"></div>
+  <p id="verdict"></p>
+</section>
+
+<section id="why" class="wrap">
+  <div>
+    <h2>Children have a window like this</h2>
+    <p>A baby born with a dense cataract sees only fog. Surgeons can clear the lens at any age, but the brain won’t wait. A study of 45 children concluded that a cataract in one eye is best removed before 6 weeks. Another, of children with cataracts in both eyes, found that every 3 weeks of delay in the first 14 weeks cost about one more line on the eye chart.</p>
+    <p>That is why newborns’ eyes are checked with a light, and why a lazy eye is treated early. If you’re worried about a child’s sight, ask an eye doctor. This page can’t test anyone’s eyes.</p>
+  </div>
+  <div>
+    <h2>Machines have the same blind spot</h2>
+    <p>Nobody told these neurons to look for lines. They found them in what they saw. The first layer of an image-recognition network ends up with very similar filters, for the same reason.</p>
+    <p>It also fails the same way. A network trained on narrow examples gives no warning about the rest. It answers, wrongly, about things it never learned to see.</p>
+  </div>
+</section>
+
+<section id="honest" class="wrap">
+  <div>
+    <h2>What is real here, and what is simplified</h2>
+    <p><b>Real:</b> the learning. It runs on your device from random wiring, with no pre-trained model and no recorded result. The neuron that answers loudest and its neighbours move towards what they just saw, a Hebbian rule from Kohonen’s self-organising maps. The angles, the colour map and the missing lines all come out of that.</p>
+    <p><b>Set by us:</b> when the learning window closes. The model shows what a closing window does, not how a brain closes it.</p>
+    <p><b>Simplified:</b> real kittens aren’t born blank. Their maps already have a rough layout at two weeks, and experience then sharpens or distorts it. In 1970 Colin Blakemore and Grahame Cooper found no cells for the missing angle in two stripe-raised kittens. Later brain imaging found that all angles survive, but the one they grew up with takes up to twice as much space. Our sheet starts from nothing, so it shows the extreme case.</p>
+    <p>Experiments like these were done on animals decades ago. Here you can repeat the idea without one.</p>
+  </div>
+  <div>
+    <h2>Sources</h2>
+    <ul>
+      <li>Hubel &amp; Wiesel, <i>J. Physiol.</i>, 1959 and 1962: cells that answer to one angle</li>
+      <li><a href="https://www.nature.com/articles/228477a0">Blakemore &amp; Cooper, <i>Nature</i>, 1970</a>, and Blakemore &amp; Mitchell, <i>Nature</i>, 1973: kittens raised with stripes</li>
+      <li><a href="https://link.springer.com/article/10.1038/11192">Sengpiel et al., <i>Nature Neuroscience</i>, 1999</a>: brain maps after striped rearing</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2453000">Crair et al., <i>Science</i>, 1998</a>: maps present at two weeks</li>
+      <li><a href="https://core.ac.uk/download/357578745.pdf">Birch &amp; Stager, 1996</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3310432">Birch et al., 2009</a>: timing of cataract surgery</li>
+      <li>Kohonen, <i>Biological Cybernetics</i>, 1996: the learning rule</li>
+      <li>Olshausen &amp; Field, <i>Nature</i>, 1996: line filters learned from pictures</li>
+    </ul>
+    <p>The worlds are drawn by rules, so no photographs were used. Camera pictures stay on your device.</p>
+    <p>Made for a high school hackathon with Anthropic’s Claude, which wrote the code and text. <a href="https://github.com/abipai-hub/raised-on-stripes">Source code</a></p>
+  </div>
+</section>
+</main>
+<noscript>This page needs JavaScript to grow a brain.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
