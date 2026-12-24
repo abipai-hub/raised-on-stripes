@@ -1,6 +1,6 @@
 // The places a brain can grow up in. Each is drawn by rules, so there are no photographs to license.
 export const SIZE = 384;
-export const rng = s => () => (s = Math.imul(s ^ s >>> 15, 1 | s), s = s + Math.imul(s ^ s >>> 7, 61 | s) ^ s, ((s ^ s >>> 14) >>> 0) / 4294967296);
+export const rng = s => () => { let t = s = s + 0x6D2B79F5 | 0; t = Math.imul(t ^ t >>> 15, 1 | t); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
 function stamp(im, n, cx, cy, hw, hh, a, v, round) { // one rotated leaf or block, wrapping at the edges
   const c = Math.cos(a), s = Math.sin(a), r = Math.ceil(Math.hypot(hw, hh)) + 1;
